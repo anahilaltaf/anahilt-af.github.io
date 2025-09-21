@@ -1,0 +1,281 @@
+const countrySelect = document.getElementById('country-select');
+const recipesContainer = document.getElementById('recipes-container');
+const languageSelect = document.getElementById('language-select');
+
+const recipesData = {
+    Pakistan: [
+        { title: "Chicken Biryani", desc: "Aromatic rice and chicken with spices.", img: "images/pak-biryani.jpg" },
+        { title: "Nihari", desc: "Slow-cooked beef stew with rich spices.", img: "images/pak-nihari.jpg" },
+        { title: "Gulab Jamun", desc: "Sweet milk-solid balls in sugar syrup.", img: "images/pak-gulab.jpg" },
+    ],
+    Italy: [
+        { title: "Margherita Pizza", desc: "Classic pizza with tomato, mozzarella & basil.", img: "images/italy-pizza.jpg" },
+        { title: "Pasta Carbonara", desc: "Creamy pasta with pancetta & cheese.", img: "images/italy-pasta.jpg" },
+        { title: "Tiramisu", desc: "Coffee-flavored Italian dessert.", img: "images/italy-tiramisu.jpg" },
+    ],
+    Japan: [
+        { title: "Sushi", desc: "Vinegared rice with raw fish & veggies.", img: "images/japan-sushi.jpg" },
+        { title: "Ramen", desc: "Noodle soup with meat & vegetables.", img: "images/japan-ramen.jpg" },
+        { title: "Matcha Mochi", desc: "Sweet green tea rice cakes.", img: "images/japan-mochi.jpg" },
+    ],
+    Mexico: [
+        { title: "Tacos", desc: "Soft tortillas with meat, cheese & veggies.", img: "images/mex-tacos.jpg" },
+        { title: "Guacamole", desc: "Avocado dip with onions and tomatoes.", img: "images/mex-guacamole.jpg" },
+        { title: "Churros", desc: "Fried dough pastry with sugar.", img: "images/mex-churros.jpg" },
+    ]
+};
+
+// Render recipes
+countrySelect.addEventListener('change', () => {
+    const country = countrySelect.value;
+    recipesContainer.innerHTML = '';
+    if (!country || !recipesData[country]) return;
+    recipesData[country].forEach(recipe => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+            <img src="${recipe.img}" alt="${recipe.title}">
+            <h3>${recipe.title}</h3>
+            <p>${recipe.desc}</p>
+        `;
+        recipesContainer.appendChild(card);
+    });
+});
+
+// Language toggle (simple demo)
+languageSelect.addEventListener('change', () => {
+    if(languageSelect.value === 'ur'){
+        document.querySelector('.hero h1').textContent = "دنیا بھر کے پکوان دریافت کریں 🌎";
+        document.querySelector('.hero p').textContent = "اپنا ملک منتخب کریں اور اس کے مشہور پکوان دیکھیں:";
+    } else {
+        document.querySelector('.hero h1').textContent = "Explore Recipes From Around the World 🌎";
+        document.querySelector('.hero p').textContent = "Select a country to see its popular recipes:";
+    }
+});
+const countrySelect = document.getElementById('country-select');
+const recipesContainer = document.getElementById('recipes-container');
+const languageSelect = document.getElementById('language-select');
+
+const recipesData = {
+    Pakistan: [
+        { title: "Chicken Biryani", desc: "Aromatic rice and chicken with spices.", img: "images/pak-biryani.jpg" },
+        { title: "Nihari", desc: "Slow-cooked beef stew with rich spices.", img: "images/pak-nihari.jpg" },
+        { title: "Gulab Jamun", desc: "Sweet milk-solid balls in sugar syrup.", img: "images/pak-gulab.jpg" },
+    ],
+    Italy: [
+        { title: "Margherita Pizza", desc: "Classic pizza with tomato, mozzarella & basil.", img: "images/italy-pizza.jpg" },
+        { title: "Pasta Carbonara", desc: "Creamy pasta with pancetta & cheese.", img: "images/italy-pasta.jpg" },
+        { title: "Tiramisu", desc: "Coffee-flavored Italian dessert.", img: "images/italy-tiramisu.jpg" },
+    ],
+    Japan: [
+        { title: "Sushi", desc: "Vinegared rice with raw fish & veggies.", img: "images/japan-sushi.jpg" },
+        { title: "Ramen", desc: "Noodle soup with meat & vegetables.", img: "images/japan-ramen.jpg" },
+        { title: "Matcha Mochi", desc: "Sweet green tea rice cakes.", img: "images/japan-mochi.jpg" },
+    ],
+    Mexico: [
+        { title: "Tacos", desc: "Soft tortillas with meat, cheese & veggies.", img: "images/mex-tacos.jpg" },
+        { title: "Guacamole", desc: "Avocado dip with onions and tomatoes.", img: "images/mex-guacamole.jpg" },
+        { title: "Churros", desc: "Fried dough pastry with sugar.", img: "images/mex-churros.jpg" },
+    ]
+};
+
+// Render recipes
+countrySelect.addEventListener('change', () => {
+    const country = countrySelect.value;
+    recipesContainer.innerHTML = '';
+    if (!country || !recipesData[country]) return;
+    recipesData[country].forEach(recipe => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+            <img src="${recipe.img}" alt="${recipe.title}">
+            <h3>${recipe.title}</h3>
+            <p>${recipe.desc}</p>
+        `;
+        recipesContainer.appendChild(card);
+    });
+});
+
+// Language toggle (simple demo)
+languageSelect.addEventListener('change', () => {
+    if(languageSelect.value === 'ur'){
+        document.querySelector('.hero h1').textContent = "دنیا بھر کے پکوان دریافت کریں 🌎";
+        document.querySelector('.hero p').textContent = "اپنا ملک منتخب کریں اور اس کے مشہور پکوان دیکھیں:";
+    } else {
+        document.querySelector('.hero h1').textContent = "Explore Recipes From Around the World 🌎";
+        document.querySelector('.hero p').textContent = "Select a country to see its popular recipes:";
+    }
+});
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Biryani 🍛</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="logo">M</div>
+  <button onclick="goBack()">🔙 Back</button>
+</nav>
+
+<header>
+  <h1>Chicken Biryani</h1>
+</header>
+
+<main>
+  <ol class="steps">
+    <li>Marinate chicken with spices for 2 hours.</li>
+    <li>Fry onions and tomatoes to make the base.</li>
+    <li>Cook rice separately until 70% done.</li>
+    <li>Layer chicken and rice, then cook on low heat.</li>
+    <li>Serve hot with raita and salad.</li>
+  </ol>
+</main>
+
+<footer>
+  ✨ Made by Manahil Altaf ✨
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+/* Gradient Background + Fonts */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  color: #333;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: rgba(255,255,255,0.3);
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  color: #7b4bff;
+  cursor: pointer;
+  animation: bounce 1s infinite alternate;
+}
+
+.lang-selector select {
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+}
+
+header {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.countries, .recipes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.country-card, .recipe-card {
+  background: rgba(255,255,255,0.8);
+  border-radius: 12px;
+  padding: 12px;
+  width: 200px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.country-card:hover, .recipe-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+}
+
+.country-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.steps {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+  color: #7b4bff;
+}
+
+/* M Logo Bounce Animation */
+@keyframes bounce {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* Loader */
+.loader {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 24px;
+  z-index: 1000;
+}
+
+.loader .m-logo {
+  font-size: 64px;
+  font-weight: bold;
+  color: #7b4bff;
+  margin-bottom: 12px;
+  animation: bounce 1s infinite alternate;
+}
+// Loader
+window.addEventListener("load", () => {
+  const loader = document.getElementById("loader");
+  if(loader) {
+    setTimeout(() => loader.style.display = "none", 1500);
+  }
+});
+
+// Navigation functions
+function goToCountry(country) {
+  // Example: just go to country.html, in real version pass query param
+  window.location.href = 'country.html';
+}
+
+function goToRecipe(recipe) {
+  window.location.href = 'recipe.html';
+}
+
+function goHome() {
+  window.location.href = 'index.html';
+}
+
+function goBack() {
+  window.history.back();
+}
+
+// Language selector (simple demo)
+const langSelect = document.getElementById("language");
+if(langSelect) {
+  langSelect.addEventListener("change", (e) => {
+    alert("Language switched to: " + e.target.value);
+  });
+}
